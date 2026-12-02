@@ -14,3 +14,11 @@ CREATE TABLE products (
   is_active   BOOLEAN NOT NULL DEFAULT true,
   created_at  TIMESTAMP DEFAULT NOW()
 );
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'operator',
+  created_at TIMESTAMP DEFAULT NOW()
+);
